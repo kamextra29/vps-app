@@ -115,7 +115,8 @@ avec un champ Observations libre et des photos optionnelles.
 - Bouton « Clôturer » accessible en permanence en bas de l'écran de saisie
 - Écran récapitulatif : liste des écarts constatés avec observations et photos,
   liste des points non renseignés (avertissement non bloquant), champs Commentaires
-  et Points d'amélioration
+  et Points d'amélioration. Les photos des points conformes n'apparaissent pas dans
+  le récapitulatif (uniquement dans les exports)
 - Deux zones de signature tactile (canvas) : opérateur puis représentant, avec bouton
   « Effacer » pour recommencer chacune
 - Validation finale : exige les deux signatures ; confirme, fige la visite
@@ -131,6 +132,7 @@ avec un champ Observations libre et des photos optionnelles.
   notation cochée et les observations, photos insérées sous le point concerné
   (légendées « Bonne pratique » si le point est « Pas de dérive »), commentaires,
   points d'amélioration, date et les deux signatures en fin de document
+  (la date imprimée dans le bloc signatures est la date de visite `dateVisite`)
 - Nom de fichier : `VPS_<lieu>_<AAAA-MM-JJ>.<pdf|docx>` (lieu normalisé sans caractères spéciaux)
 
 ## 5. Architecture technique
@@ -179,13 +181,17 @@ directement (toujours via `db.js`).
   entete: { operateur, representant, lieu, materiel, dateVisite,
             toresHTA: number, toresBT: number, pincesCroco: number },
   points: { [pointId]: { note: "ok" | "ecart" | "nc" | null,
-                          observation: string, photoIds: string[] } },
+                          observation: string } },
   commentaires: string, pointsAmelioration: string,
   signatures: { operateur: dataURL | null, representant: dataURL | null }
 }
 ```
 **Store `photos`** (clé : `id` UUID) : `{ id, visiteId, pointId, blob, creeLe }`
 — Blobs JPEG compressés ; la suppression d'une visite supprime ses photos (index `visiteId`).
+
+Le store `photos` est la **source de vérité unique** du rattachement photo→point
+(champs `visiteId`/`pointId`) ; le modèle de visite ne stocke pas de liste `photoIds`,
+les vues interrogent `db.js` (`photosDuPoint(visiteId, pointId)`).
 
 Les `pointId` sont des identifiants stables définis dans `grille.js` (ex. `epi-2`) ;
 la grille elle-même n'est pas stockée en base, seule la référence l'est.
