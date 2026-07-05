@@ -1,9 +1,9 @@
+import { vueAccueil } from './vues/accueil.js';
+
 const conteneur = document.getElementById('app');
 
 const routes = {
-  '': async () => {
-    conteneur.innerHTML = '<div class="ecran"><h1>Visites VPS</h1></div>';
-  },
+  '': vueAccueil,
 };
 
 async function naviguer() {
@@ -11,7 +11,7 @@ async function naviguer() {
   const nom = morceaux[0] || '';
   const vue = routes[nom] || routes[''];
   conteneur.innerHTML = '';
-  await vue(...morceaux.slice(1));
+  await vue(conteneur, ...morceaux.slice(1));
   window.scrollTo(0, 0);
 }
 
