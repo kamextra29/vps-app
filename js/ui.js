@@ -18,6 +18,14 @@ export function sansAccents(texte) {
   return String(texte ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 }
 
+export function debounce(fn, delai = 400) {
+  let minuterie = null;
+  return (...args) => {
+    clearTimeout(minuterie);
+    minuterie = setTimeout(() => fn(...args), delai);
+  };
+}
+
 let bandeau = null;
 
 export function afficherErreur(message) {

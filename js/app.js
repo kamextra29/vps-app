@@ -1,9 +1,11 @@
 import { vueAccueil } from './vues/accueil.js';
+import { vueVisite } from './vues/visite.js';
 
 const conteneur = document.getElementById('app');
 
 const routes = {
   '': vueAccueil,
+  'visite': vueVisite,
 };
 
 async function naviguer() {
