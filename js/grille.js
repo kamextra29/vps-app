@@ -2,7 +2,7 @@
 // « Fiche d'évaluation des intervenants — Détection d'ouvrages HTA et BT exploités par ENEDIS »
 
 export const NOTES = {
-  ok: 'Pas de dérive',
+  ok: 'Conforme',
   ecart: 'Écart constaté',
   nc: 'Non concerné',
 };

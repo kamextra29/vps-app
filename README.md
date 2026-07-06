@@ -3,7 +3,7 @@
 Application privée (PWA) pour réaliser des visites de prévention sécurité sur smartphone
 Android, basée sur la fiche « Grille VPS 2023 » (SLTP / ENEDIS — détection d'ouvrages HTA et BT).
 
-- Saisie tactile rapide : 28 points, 6 sections, boutons « Pas de dérive / Écart / N/C », « Tout OK » par section
+- Saisie tactile rapide : 28 points, 6 sections, boutons « Conforme / Écart / N/C », « Tout OK » par section
 - Photos par point (bonnes pratiques comme écarts), compressées et stockées sur le téléphone
 - Tout est modifiable jusqu'à la clôture ; double signature tactile à la validation
 - Export PDF et Word générés sur le téléphone, partage via la feuille de partage Android

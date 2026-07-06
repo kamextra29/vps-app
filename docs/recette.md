@@ -9,11 +9,11 @@
 3. Renseigner l'en-tête : opérateur, représentant, lieu, matériel ; vérifier que la date du jour est pré-remplie.
 4. Monter les compteurs (poses de tore HTA/BT, pinces croco) avec les boutons + / −.
 5. Dans « Habilitations », noter un point en « Écart constaté » : vérifier que le champ observation prend le focus ; saisir une observation.
-6. Appuyer sur « Tout OK » dans la même section : vérifier que l'écart saisi n'est **pas** écrasé et que les autres points passent en « Pas de dérive ».
+6. Appuyer sur « Tout OK » dans la même section : vérifier que l'écart saisi n'est **pas** écrasé et que les autres points passent en « Conforme ».
 7. Vérifier que le badge de progression (x/28) se met à jour.
 
 ## 2. Photos
-8. Sur un point noté « Pas de dérive », appuyer sur 📷 : l'appareil photo doit s'ouvrir directement ; prendre une photo → la vignette apparaît (bonne pratique).
+8. Sur un point noté « Conforme », appuyer sur 📷 : l'appareil photo doit s'ouvrir directement ; prendre une photo → la vignette apparaît (bonne pratique).
 9. Sur le point en écart, prendre une autre photo.
 10. Appuyer sur une vignette : la photo s'ouvre en plein écran ; tester « Supprimer » puis reprendre une photo.
 11. Sur un point **non noté**, vérifier que le bouton 📷 est aussi disponible.

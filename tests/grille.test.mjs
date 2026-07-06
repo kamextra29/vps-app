@@ -25,7 +25,7 @@ test('pointParId retrouve un point', () => {
 
 test('les trois notes possibles', () => {
   assert.deepEqual(Object.keys(NOTES), ['ok', 'ecart', 'nc']);
-  assert.equal(NOTES.ok, 'Pas de dérive');
+  assert.equal(NOTES.ok, 'Conforme');
   assert.equal(NOTES.ecart, 'Écart constaté');
   assert.equal(NOTES.nc, 'Non concerné');
 });
