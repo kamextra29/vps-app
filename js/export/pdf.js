@@ -36,6 +36,28 @@ async function dimensionsImage(dataURL) {
   });
 }
 
+// Ré-encode une image en JPEG sur fond blanc : les PNG (anciennes signatures)
+// sont stockés quasi non compressés par jsPDF et font exploser la taille du PDF
+async function versJpegFondBlanc(dataURL, largeurMax = 600) {
+  if (!dataURL) return null;
+  return new Promise(resoudre => {
+    const img = new Image();
+    img.onload = () => {
+      const echelle = Math.min(1, largeurMax / img.width);
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * echelle);
+      canvas.height = Math.round(img.height * echelle);
+      const contexte = canvas.getContext('2d');
+      contexte.fillStyle = '#fff';
+      contexte.fillRect(0, 0, canvas.width, canvas.height);
+      contexte.drawImage(img, 0, 0, canvas.width, canvas.height);
+      resoudre(canvas.toDataURL('image/jpeg', 0.85));
+    };
+    img.onerror = () => resoudre(dataURL);
+    img.src = dataURL;
+  });
+}
+
 export async function genererPdf(visite, photosParPoint) {
   const doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
   let y = MARGE;
@@ -71,7 +93,7 @@ export async function genererPdf(visite, photosParPoint) {
   // Logo SLTP en haut à gauche, titres centrés dans l'espace restant
   const logoLargeur = 34;
   const logoHauteur = logoLargeur * LOGO_RATIO;
-  doc.addImage(LOGO_SLTP, 'PNG', MARGE, y, logoLargeur, logoHauteur);
+  doc.addImage(LOGO_SLTP, 'JPEG', MARGE, y, logoLargeur, logoHauteur);
   const centreTitres = (MARGE + logoLargeur + 6 + PAGE_L - MARGE) / 2;
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(14);
@@ -219,8 +241,8 @@ export async function genererPdf(visite, photosParPoint) {
   nouvellePageSi(hauteurSignature + 14);
   y += 3;
   const signatures = [
-    ["Signature de l'opérateur", visite.signatures.operateur],
-    ['Signature du représentant SLTP / ENEDIS', visite.signatures.representant],
+    ["Signature de l'opérateur", await versJpegFondBlanc(visite.signatures.operateur)],
+    ['Signature du représentant SLTP / ENEDIS', await versJpegFondBlanc(visite.signatures.representant)],
   ];
   signatures.forEach(([etiquette, dataURL], i) => {
     const x = MARGE + i * (LARGEUR / 2);
@@ -228,7 +250,7 @@ export async function genererPdf(visite, photosParPoint) {
     doc.setFontSize(8.5);
     doc.setTextColor(95, 94, 90);
     doc.text(nettoyer(etiquette), x, y + 4);
-    if (dataURL) doc.addImage(dataURL, 'PNG', x, y + 6, largeurSignature, hauteurSignature);
+    if (dataURL) doc.addImage(dataURL, 'JPEG', x, y + 6, largeurSignature, hauteurSignature);
     doc.setDrawColor(200, 198, 190);
     doc.rect(x, y + 6, largeurSignature, hauteurSignature);
   });

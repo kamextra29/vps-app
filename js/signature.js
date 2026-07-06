@@ -59,6 +59,18 @@ export function creerSignature(conteneur, etiquette) {
 
   return {
     estVide: () => vide,
-    versDataURL: () => canvas.toDataURL('image/png'),
+    // JPEG sur fond blanc, largeur plafonnée : reste léger dans les exports
+    versDataURL: () => {
+      const LARGEUR_MAX = 600;
+      const echelle = Math.min(1, LARGEUR_MAX / canvas.width);
+      const sortie = document.createElement('canvas');
+      sortie.width = Math.round(canvas.width * echelle);
+      sortie.height = Math.round(canvas.height * echelle);
+      const contexte = sortie.getContext('2d');
+      contexte.fillStyle = '#fff';
+      contexte.fillRect(0, 0, sortie.width, sortie.height);
+      contexte.drawImage(canvas, 0, 0, sortie.width, sortie.height);
+      return sortie.toDataURL('image/jpeg', 0.85);
+    },
   };
 }

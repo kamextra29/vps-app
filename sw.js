@@ -1,5 +1,5 @@
 // Service worker cache-first : l'appli fonctionne entièrement hors-ligne
-const CACHE = 'vps-v4';
+const CACHE = 'vps-v5';
 
 const PRECACHE = [
   './',

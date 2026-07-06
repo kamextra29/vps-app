@@ -61,7 +61,7 @@ export async function genererWord(visite, photosParPoint) {
   enfants.push(new Paragraph({
     spacing: { after: 120 },
     children: [new ImageRun({
-      type: 'png',
+      type: 'jpg',
       data: dataURLVersUint8(LOGO_SLTP),
       transformation: { width: logoLargeurPx, height: Math.round(logoLargeurPx * LOGO_RATIO) },
       altText: { title: 'Logo SLTP', description: 'Société Laonnoise de Travaux Publics', name: 'logo-sltp' },
@@ -236,7 +236,8 @@ export async function genererWord(visite, photosParPoint) {
     if (dataURL) {
       paragraphes.push(new Paragraph({
         children: [new ImageRun({
-          type: 'png',
+          // anciennes visites : signatures PNG ; nouvelles : JPEG
+          type: dataURL.startsWith('data:image/png') ? 'png' : 'jpg',
           data: dataURLVersUint8(dataURL),
           transformation: { width: 220, height: 80 },
           altText: { title: 'Signature', description: etiquette, name: 'signature' },
