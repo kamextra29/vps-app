@@ -27,6 +27,10 @@ naviguer();
 // Service worker + bannière de mise à jour (jamais de rechargement forcé)
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').then(enregistrement => {
+    // nouvelle version déjà téléchargée et en attente (ex. détectée à un lancement précédent)
+    if (enregistrement.waiting && navigator.serviceWorker.controller) {
+      afficherBanniereMiseAJour(enregistrement.waiting);
+    }
     enregistrement.addEventListener('updatefound', () => {
       const nouveau = enregistrement.installing;
       nouveau.addEventListener('statechange', () => {

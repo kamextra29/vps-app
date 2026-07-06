@@ -4,6 +4,7 @@ import { nomFichierExport } from '../modele.js';
 import { formaterDate } from '../ui.js';
 import { exporterFichier } from './partage.js';
 import { chargerPhotosParPoint } from './pdf.js';
+import { LOGO_SLTP, LOGO_RATIO } from '../logo.js';
 
 // A4 portrait : 11906 DXA de large, marges 850 -> contenu 10206 DXA
 const LARGEUR_CONTENU = 10206;
@@ -55,7 +56,17 @@ export async function genererWord(visite, photosParPoint) {
 
   const enfants = [];
 
-  // Titre
+  // Logo SLTP puis titre
+  const logoLargeurPx = 140;
+  enfants.push(new Paragraph({
+    spacing: { after: 120 },
+    children: [new ImageRun({
+      type: 'png',
+      data: dataURLVersUint8(LOGO_SLTP),
+      transformation: { width: logoLargeurPx, height: Math.round(logoLargeurPx * LOGO_RATIO) },
+      altText: { title: 'Logo SLTP', description: 'Société Laonnoise de Travaux Publics', name: 'logo-sltp' },
+    })],
+  }));
   enfants.push(
     new Paragraph({
       alignment: AlignmentType.CENTER,

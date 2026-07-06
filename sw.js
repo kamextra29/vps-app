@@ -1,5 +1,5 @@
 // Service worker cache-first : l'appli fonctionne entièrement hors-ligne
-const CACHE = 'vps-v2';
+const CACHE = 'vps-v4';
 
 const PRECACHE = [
   './',
@@ -11,6 +11,7 @@ const PRECACHE = [
   './js/modele.js',
   './js/db.js',
   './js/ui.js',
+  './js/logo.js',
   './js/photo.js',
   './js/photos-ui.js',
   './js/signature.js',

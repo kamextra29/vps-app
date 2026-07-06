@@ -5,6 +5,7 @@ import { photosDeVisite } from '../db.js';
 import { blobVersDataURL } from '../photo.js';
 import { formaterDate } from '../ui.js';
 import { exporterFichier } from './partage.js';
+import { LOGO_SLTP, LOGO_RATIO } from '../logo.js';
 
 const PAGE_L = 210;
 const PAGE_H = 297;
@@ -67,16 +68,18 @@ export async function genererPdf(visite, photosParPoint) {
     y += 3.5;
   }
 
-  // Titre
+  // Logo SLTP en haut à gauche, titres centrés dans l'espace restant
+  const logoLargeur = 34;
+  const logoHauteur = logoLargeur * LOGO_RATIO;
+  doc.addImage(LOGO_SLTP, 'PNG', MARGE, y, logoLargeur, logoHauteur);
+  const centreTitres = (MARGE + logoLargeur + 6 + PAGE_L - MARGE) / 2;
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(14);
   doc.setTextColor(24, 95, 165);
-  y += 6;
-  doc.text("Fiche d'évaluation des intervenants", PAGE_L / 2, y, { align: 'center' });
-  y += 6;
+  doc.text("Fiche d'évaluation des intervenants", centreTitres, y + logoHauteur / 2 - 1, { align: 'center' });
   doc.setFontSize(11);
-  doc.text("Détection d'ouvrages HTA et BT exploités par ENEDIS", PAGE_L / 2, y, { align: 'center' });
-  y += 4;
+  doc.text("Détection d'ouvrages HTA et BT exploités par ENEDIS", centreTitres, y + logoHauteur / 2 + 5, { align: 'center' });
+  y += logoHauteur + 2;
 
   // En-tête
   const lignesEntete = [
